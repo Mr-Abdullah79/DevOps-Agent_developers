@@ -28,6 +28,9 @@ coverage: build ## the tests again, writing coverage/lcov.info for SonarQube
 		--test-reporter spec --test-reporter-destination=stdout \
 		--test-reporter=lcov --test-reporter-destination=coverage/lcov.info
 
+serve: build ## run the site as a service (settings from the environment)
+	node tools/server.js
+
 clean:
 	rm -rf $(OUT_DIR) coverage *.tgz
 
@@ -36,7 +39,7 @@ package: test
 
 ci: clean deps lint test package
 
-.PHONY: all build clean ci deps test package lint coverage
+.PHONY: all build clean ci deps test package lint coverage serve
 
 lint: node_modules ## static analysis
 	npm run --silent lint
