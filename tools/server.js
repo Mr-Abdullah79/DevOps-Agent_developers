@@ -104,7 +104,7 @@ if (require.main === module) {
     const { Pool } = require('pg');
     const pool = new Pool({ connectionString: config.dbUrl });
     // A database restart drops idle connections: log it, don't crash.
-    pool.on('error', (err) => log({ msg: 'database error', error: err.message }));
+    pool.on('error', (err) => log({ msg: 'database connection lost', error: err.message }));
     counter = visitCounter(pool);
   }
   // Fail fast: no database at start-up means exit 1, not a half-working app.
